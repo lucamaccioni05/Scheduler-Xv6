@@ -80,6 +80,7 @@ main(int argc, char *argv[])
   N = atoi(argv[1]);  // Número de repeticiones para los benchmarks
   pid = getpid();
   iobench(N, pid);
+  pstat(pid);
 
   exit(0);
 }

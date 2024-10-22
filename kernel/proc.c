@@ -54,6 +54,7 @@ procinit(void)
   for(p = proc; p < &proc[NPROC]; p++) {
       initlock(&p->lock, "proc");
       p->state = UNUSED;
+      p->chosen = 0;
       p->kstack = KSTACK((int) (p - proc));
   }
 }
@@ -460,6 +461,7 @@ scheduler(void)
         // before jumping back to us.
         p->state = RUNNING;
         c->proc = p;
+        p->chosen++;
         swtch(&c->context, &p->context);
 
         // Process is done running for now.
@@ -679,5 +681,16 @@ procdump(void)
       state = "???";
     printf("%d %s %s", p->pid, state, p->name);
     printf("\n");
+  }
+}
+
+void pstat(int pid){
+  struct proc *p;
+  for (p = proc; p < &proc[NPROC] ; p++)
+  {
+    if(p->pid == pid){
+      printf("\npid : %d, cantinterrupts : %d\n\n", pid, p->chosen);
+      break;
+    }
   }
 }
