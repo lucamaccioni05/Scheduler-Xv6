@@ -55,6 +55,7 @@ procinit(void)
       initlock(&p->lock, "proc");
       p->state = UNUSED;
       p->chosen = 0;
+      p->slept = 0 ; 
       p->kstack = KSTACK((int) (p - proc));
   }
 }
@@ -468,6 +469,11 @@ scheduler(void)
         // It should have changed its p->state before coming back.
         c->proc = 0;
       }
+      else if (p->state == SLEEPING) {
+        p->slept ++ ; 
+
+
+      }
       release(&p->lock);
     }
   }
@@ -689,8 +695,9 @@ void pstat(int pid){
   for (p = proc; p < &proc[NPROC] ; p++)
   {
     if(p->pid == pid){
-      printf("\npid : %d, cantinterrupts : %d\n\n", pid, p->chosen);
+      printf("\npid : %d, cantinterrupts : %d, cantidad de dormidos : %d\n\n", pid, p->chosen, p->slept);
       break;
     }
   }
+  
 }

@@ -46,7 +46,8 @@ int cpu_ops_cycle() {
   return (kops_matmul * CPU_EXPERIMENT_LEN);
 }
 
-void cpubench(int N, int pid) {
+void 
+cpubench(int N, int pid) {
   uint64 start_tick, end_tick, elapsed_ticks, total_cpu_kops, metric;
   int *measurements = malloc(sizeof(int) * N);
 

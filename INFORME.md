@@ -16,7 +16,11 @@ INFORME :
     Un proceso deja de ser ejecutado, es decir , pasa de RUNNING a otro estado, en las funciones : yield (RUNNING -> RUNNABLE), sleep (RUNNING -> SLEEPING). Un proceso empieza a ser ejecutado por el planificador en la funcion scheduler en la cual ocurre un cambio de contexto empezando a ejecutarse el proceso, y luego de la interrupcion del quantum el proceso cede el control del CPU mediante la llamada de la funcion yield volviendo a la funcion scheduler con un cambio de estado.
     En la funcion scheduler se elige el nuevo proceso a ejecutar, que es el primero que esta RUNNABLE en la lista de la Proc. Table. 
 
-    5- El cambio de contexto no consume tiempo del quantum, ya que el tiempo del quantum es consumido pura y exclusivamente por el proceso en ejecucion. (EN DUDA)
+    5- El cambio de contexto entre prosesos si consume tiempo del quantum, pero esta optimizado para que sea una porcion muy chica dentro del quantum, generalmente el cambio de contexto conlleva tareas como guardar y cargar registros, guardar y restaurar estados que consumen tiempo del Quantum.
+    Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un proceso podria gastarse solo en el cambio de contexto lo que provocaria una sobrecarga significativa en el cpu. Esta situación puede decantar en lo que se conoce como _"thrashing"_ en el contexto de la planificación de CPU, donde el sistema operativo pasa más tiempo gestionando el cambio de contexto que haciendo trabajo útil. 
+    >(Wolf, Gunnar; Ruiz, Esteban; Bergero, Federico; Meza, Erwin. (2015). «Memoria Virtual». Fundamentos de sistemas operativos. México. p. 208.)
+
+
 
 
 EXPERIMENTO 1 : 
@@ -76,7 +80,10 @@ ahi se puede observar lo previamente mencionado.
 
 
 
-    
+¿Cambia el rendimiento de los procesos iobound con respecto a la cantidad y tipo de procesos que se estén ejecutando en paralelo? ¿Por qué?
+¿Cambia el rendimiento de los procesos cpubound con respecto a la cantidad y tipo de procesos que se estén ejecutando en paralelo? ¿Por qué?
+¿Es adecuado comparar la cantidad de operaciones de cpu con la cantidad de operaciones iobound?
+
 
 
 

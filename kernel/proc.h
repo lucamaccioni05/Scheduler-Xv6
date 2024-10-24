@@ -92,6 +92,7 @@ struct proc {
   int xstate;                  // Exit status to be returned to parent's wait
   int pid;                     // Process ID
   int chosen;                 //cantidad de veces que fue elegido (chosen)
+  int slept ;                 // cantidad de veces que el scheduler eligio  el proceso pero estaba durmiendo 
 
   // wait_lock must be held when using this:
   struct proc *parent;         // Parent process
