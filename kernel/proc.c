@@ -695,7 +695,7 @@ void pstat(int pid){
   for (p = proc; p < &proc[NPROC] ; p++)
   {
     if(p->pid == pid){
-      printf("\npid : %d, cantinterrupts : %d, cantidad de dormidos : %d\n\n", pid, p->chosen, p->slept);
+      printf("\npid:\t%d\tcantinterrupts:\t%d\tsleeping:\t%d\n\n", pid, p->chosen, p->slept);
       break;
     }
   }
