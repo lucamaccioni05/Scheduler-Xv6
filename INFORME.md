@@ -4,7 +4,7 @@
 **Todo el analisis de datos estan en estas tablas**
 https://docs.google.com/spreadsheets/d/1Ea6xfj-X8IrZh6hS7bK1Xu6BdWNZ-l70JiQJv8t8Utc/edit?gid=1189729534#gid=1189729534
 
-INFORME :
+# Parte 1
 1- **¿Qué política de planificación utiliza `xv6-riscv` para elegir el próximo proceso a ejecutarse?**
  
  La politica de planificacion utilizada por xv6-riscv es Round Robin (RR) con sus desplanificaciones manejadas por las interrupciones de hardware, siendo estas los ticks del reloj los cuales representan el quantum que esta definido en un intervalo de  1/10 segundos (`int interval = 1000000; // cycles; about 1/10th second in qemu.`). RR tiene una politica de tipo FIFO (first in first out) interactivo, es decir, utiliza el quantum para que luego de determinado tiempo desplanifique el proceso en estado running, cambiando su estado a runnable, y mandandolo al final de la Proc table para luego seguir ejecutando en orden de esta tabla.
@@ -34,7 +34,7 @@ Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un pr
 
 
 
-
+# Parte 2
 **EXPERIMENTO 1 :** 
 1-**Describa los parámetros de los programas cpubench e iobench para este experimento (o sea, los define al principio y el valor de N. Tener en cuenta que podrían cambiar en experimentos futuros, pero que si lo hacen los resultados ya no serán comparables).**
  
@@ -97,7 +97,7 @@ Al achicar el quantum los procesos io-bound se ven beneficiados mientras que los
 **CONCLUSION**
 Los io-bench mejoran el rendimiento en el sentido que no pierden tiempo de ejecucion al reducir el quanto, mientras que, los cpu-bench pierden rendimiento al reducir el quanto debido a que las interrupciones aumentan.
 
-
+# Parte 3 y 4
 **SECCION MLFQ**
 
 **EXPERIMENTO 1** : 
