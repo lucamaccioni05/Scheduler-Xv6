@@ -1,6 +1,8 @@
 **GRUPO 15 "LOS PIBES MATE" ;)**
 **INTEGRANTES : LUCA MACCIONI, AGUSTIN MELO , ANGELO ZOPPETTI , VALENTINO LUCA RIMADA.**
 
+**Todo el analisis de datos estan en estas tablas**
+https://docs.google.com/spreadsheets/d/1Ea6xfj-X8IrZh6hS7bK1Xu6BdWNZ-l70JiQJv8t8Utc/edit?gid=1189729534#gid=1189729534
 
 INFORME :
 1- **¿Qué política de planificación utiliza `xv6-riscv` para elegir el próximo proceso a ejecutarse?**
@@ -38,17 +40,17 @@ Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un pr
  
 Los parametros que utilizan ambas funciones son los de : pid (identificador del proceso), cantidad de operaciones realizadas(metrica), tiempo de reloj en el que inicia el proceso, cantidad de tiempo (ciclos del reloj) de ejecucion. Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
     $ iobench 2 &; cpubench 2&; cpubench 2 &
-10  [cpubench]	metric_name_cpu	536832	14302	328
+10      [cpubench]	metric_name_cpu	536832	14302	328
 9	[cpubench]	metric_name_cpu	536832	14302	350
 10	[cpubench]	metric_name_cpu	536832	14633	357
 9	[cpubench]	metric_name_cpu	536832	14655	368
 7	[iobench]	metric_name_io	1024	14302	1246
 7	[iobench]	metric_name_io	1024	15549	1307
-pid : 10, cantinterrupts : 724
+pid : 10, cantinterrupts : 724   sleeping: 0
 
-pid : 9, cantinterrupts : 745
-
-pid : 7, cantinterrupts : 7244
+pid : 9, cantinterrupts : 745    sleeping: 4
+	
+pid : 7, cantinterrupts : 7244  sleeping: 312
 
 ahi se puede observar lo previamente mencionado.
 
@@ -116,3 +118,18 @@ Al reducir el Quantum a 10.000 y a 1000 podemos observar que sucede lo mismo que
 >1 IOBENCH & 3 CPUBENCH: Al ejecutar un proceso io-bound en paralelo con 3 procesos cpu-bound, los procesos cpu-bound tienen un desempeño ligeramente menor a cuando se ejecutan en paralelo, sin embargo, el desempeño del proceso io-bound disminuye considerablemente a cuando se ejecuta solo, esto es porque los procesos CPU-bound perjudican a los IO-bound ya que tiene que esperar por el procesador que es ocupado por los procesos CPU-bound. A medida que se reduce el quantum podemos ver como el proceso iobound gana rendimiento por sobre los cpubound
 
 >1 CPUBENCH & 3 IOBENCH: Al ejecutar en paralelo un proceso CPU-bound y 3 IO-bound, se puede notar que los procesos bajan su desempeño esto es mas evidente en la politica RR. A medida que se reduce el quantum puede verse como los procesos IO-bound superan en rendimiento al proceso CPU-bound
+
+
+**CONCLUSION FINAL**
+
+#Metodología de trabajo:
+
+La forma que tuvimos de realizar todo el laboratorio fue en reuniones grupales todos los integrantes del grupo. Primero para entender el funcionamiento del planificador de `xv6-riscv`, y luego para debatir y discutir en base a los experimentos, las preguntas del enunciado. 
+Realizamos todas las mediciones en la misma computadora y cargamos todos los datos en tablas de "Google Sheets", para asi comparar cada uno de los experimentos. Algo positivo del trabajo es que aprendimos a debatir distintas opiniones, formar conclusiones, y sobretodo analisis del codigo de `xv6-riscv`
+
+
+
+
+
+
+
