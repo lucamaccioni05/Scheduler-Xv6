@@ -38,19 +38,29 @@ Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un pr
 **EXPERIMENTO 1 :** 
 1-**Describa los parámetros de los programas cpubench e iobench para este experimento (o sea, los define al principio y el valor de N. Tener en cuenta que podrían cambiar en experimentos futuros, pero que si lo hacen los resultados ya no serán comparables).**
  
-Los parametros que utilizan ambas funciones son los de : pid (identificador del proceso), cantidad de operaciones realizadas(metrica), tiempo de reloj en el que inicia el proceso, cantidad de tiempo (ciclos del reloj) de ejecucion. Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
+Los parametros que utilizan ambas funciones son los de : pid (identificador del proceso), cantidad de operaciones realizadas por ciclo (metrica), tiempo de reloj en el que inicia el proceso, cantidad de tiempo (ciclos del reloj) de ejecucion. Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
     $ iobench 2 &; cpubench 2&; cpubench 2 &
-10      [cpubench]	metric_name_cpu	536832	14302	328
-9	[cpubench]	metric_name_cpu	536832	14302	350
-10	[cpubench]	metric_name_cpu	536832	14633	357
-9	[cpubench]	metric_name_cpu	536832	14655	368
-7	[iobench]	metric_name_io	1024	14302	1246
-7	[iobench]	metric_name_io	1024	15549	1307
-pid : 10, cantinterrupts : 724   sleeping: 0
+  
+  $ iobench 2 &; cpubench 2 &; cpubench 2 & 
+  
+  $ 7	[cpubench]	3067611	2572	175
+  
+  8	[cpubench]	2949626	2584	182
+  
+  7	[cpubench]	3121116	2747	172
 
-pid : 9, cantinterrupts : 745    sleeping: 4
-	
-pid : 7, cantinterrupts : 7244  sleeping: 312
+    pid:	7	cantinterrupts:	186	sleeping:	0
+
+  8	[cpubench]	3355200	2766	160
+
+  pid:	8	cantinterrupts:	191	sleeping:	4
+
+  5	[iobench]	2111	2570	485
+
+  5	[iobench]	5044	3055	203
+
+  pid:	5	cantinterrupts:	6528	sleeping:	6822
+
 
 ahi se puede observar lo previamente mencionado.
 
