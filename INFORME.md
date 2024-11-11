@@ -84,20 +84,33 @@ Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un pr
 
 1-**Describa los parámetros de los programas cpubench e iobench para este experimento (o sea, los define al principio y el valor de N. Tener en cuenta que podrían cambiar en experimentos futuros, pero que si lo hacen los resultados ya no serán comparables).**
  
-Los parametros que utilizan ambas funciones son los de : pid (identificador del proceso), cantidad de operaciones realizadas(metrica), tiempo de reloj en el que inicia el proceso, cantidad de tiempo (ciclos del reloj) de ejecucion. Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
+Los parametros que utilizan ambas funciones son los de :
+
+1- pid (identificador del proceso)
+
+2- cantidad de operaciones realizadas *1000 / elapsed ticks (metrica)
+
+3- tiempo de reloj en el que inicia el proceso 
+
+4- cantidad de tiempo (ciclos del reloj) de ejecucion
+
+(En este orden aparecen en el codigo de abajo)
+
+Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
 
       $ iobench 2 &; cpubench 2&; cpubench 2 &
-      $ 10  [cpubench]	metric_name_cpu	536832	14302	328
-      $ 9	[cpubench]	metric_name_cpu	536832	14302	350
-      $ 10  [cpubench]	metric_name_cpu	536832	14633	357
-      $ 9	[cpubench]	metric_name_cpu	536832	14655	368
-      $ 7	[iobench]	metric_name_io	1024	14302	1246
-      $ 7	[iobench]	metric_name_io	1024	15549	1307
-      $ pid : 10, cantinterrupts : 724   sleeping: 0
+      (pid)                            (metrica)  (inicio) (elapsed)
+      $ 10  [cpubench]	metric_name_cpu	3067611		14302	328
+      $ 9	[cpubench]	metric_name_cpu	2949626		14302	350
+      $ 10  [cpubench]	metric_name_cpu	3121116		14633	357
+      $ 9	[cpubench]	metric_name_cpu	3355200		14655	368
+      $ 7	[iobench]	metric_name_io	  2111	    14302	1246
+      $ 7	[iobench]	metric_name_io	  5044	    15549	1307
+      $ pid : 10, cantinterrupts :  724   sleeping: 0
 
       $ pid : 9, cantinterrupts : 745    sleeping: 4
 	
-      $ pid : 7, cantinterrupts : 7244  sleeping: 312
+      $ pid : 7, cantinterrupts : 7244  sleeping: 312 
 
 Ahi se puede observar lo previamente mencionado.
 
