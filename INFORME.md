@@ -85,31 +85,37 @@ Si el quantum es demasiado pequeño, gran parte del tiempo disponible para un pr
 1-**Describa los parámetros de los programas cpubench e iobench para este experimento (o sea, los define al principio y el valor de N. Tener en cuenta que podrían cambiar en experimentos futuros, pero que si lo hacen los resultados ya no serán comparables).**
  
 Los parametros que utilizan ambas funciones son los de : pid (identificador del proceso), cantidad de operaciones realizadas(metrica), tiempo de reloj en el que inicia el proceso, cantidad de tiempo (ciclos del reloj) de ejecucion. Nosotros con fines de comparacion, agregamos un parametro mas que cuenta la cantidad de interrupciones que tiene cada proceso, y la cantidad de veces que un proceso es "enviado a dormir", ya que de esta forma se puede ver como el quantum afecta de distintas formas a un proceso cpu-bound y a otro IO-bound. 
-    $ iobench 2 &; cpubench 2&; cpubench 2 &
-10  [cpubench]	metric_name_cpu	536832	14302	328
-9	[cpubench]	metric_name_cpu	536832	14302	350
-10  [cpubench]	metric_name_cpu	536832	14633	357
-9	[cpubench]	metric_name_cpu	536832	14655	368
-7	[iobench]	metric_name_io	1024	14302	1246
-7	[iobench]	metric_name_io	1024	15549	1307
-pid : 10, cantinterrupts : 724   sleeping: 0
 
-pid : 9, cantinterrupts : 745    sleeping: 4
+      $ iobench 2 &; cpubench 2&; cpubench 2 &
+      $ 10  [cpubench]	metric_name_cpu	536832	14302	328
+      $ 9	[cpubench]	metric_name_cpu	536832	14302	350
+      $ 10  [cpubench]	metric_name_cpu	536832	14633	357
+      $ 9	[cpubench]	metric_name_cpu	536832	14655	368
+      $ 7	[iobench]	metric_name_io	1024	14302	1246
+      $ 7	[iobench]	metric_name_io	1024	15549	1307
+      $ pid : 10, cantinterrupts : 724   sleeping: 0
+
+      $ pid : 9, cantinterrupts : 745    sleeping: 4
 	
-pid : 7, cantinterrupts : 7244  sleeping: 312
+      $ pid : 7, cantinterrupts : 7244  sleeping: 312
 
-ahi se puede observar lo previamente mencionado.
+Ahi se puede observar lo previamente mencionado.
 
 2-**¿Los procesos se ejecutan en paralelo? ¿En promedio, qué proceso o procesos se ejecutan primero? Hacer una observación cualitativa**
 
 Si, ya que sin importar la cantidad de experimentos, todos, se largan a correr practicamente al mismo tiempo.
+
     $ iobench 2 &; cpubench 2 &
     
-   [cpubench]	metric_name_cpu	536832	-->14302	350
-   [iobench]	metric_name_io	1024	-->14302	1246
-   En promedio, con el quantum utilizado, se ejecutan primero los cpubench ya que tienen menor cantidad de interrupciones en comparacion al IObench.
-   pid : 7, cantinterrupts : 7244 (interrupciones iobench)
-   pid : 10, cantinterrupts : 724 (interrupciones cpubench)
+    $ [cpubench] metric_name_cpu	536832	-->14302	350
+   
+    $ [iobench]	metric_name_io	1024	-->14302	1246
+
+    $ pid : 7, cantinterrupts : 7244 (interrupciones iobench) <----
+
+    $ pid : 10, cantinterrupts : 724 (interrupciones cpubench) <----
+
+En promedio, con el quantum utilizado, se ejecutan primero los cpubench ya que tienen menor cantidad de interrupciones en comparacion al IObench. En el planificador RR esto genera que los procesos de tipo CPU-bench acaparen el cpu muchisimo mas tiempo (pues solo se interrumpen cuando se quedan sin quantum) a comparacion de los IO-bench (que se interrumpen constantemente ) 
 
 
 3- **¿Cambia el rendimiento de los procesos iobound con respecto a la cantidad y tipo de procesos que se estén ejecutando en paralelo? ¿Por qué?**
